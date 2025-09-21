@@ -19,6 +19,223 @@
   }
 }
 
+/* Custom cursor styles - Hide default cursor but keep interactions */
+* {
+  cursor: none !important;
+}
+
+body {
+  cursor: none !important;
+  overflow-x: hidden;
+}
+
+/* Ensure interactive elements remain clickable */
+a, button, [role="button"], input[type="submit"], input[type="button"] {
+  cursor: none !important;
+  pointer-events: auto !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover, button:hover, [role="button"]:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+input, textarea {
+  cursor: none !important;
+  pointer-events: auto !important;
+  transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus {
+  transform: scale(1.01);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3);
+}
+
+/* Massive animated background - Faster and More Dynamic */
+.massive-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(45deg, #000000, #1a0025, #2d004d, #4c0080, #6b46c1, #2d004d, #1a0025, #000000);
+  background-size: 600% 600%;
+  animation: massiveGradient 8s ease infinite;
+}
+
+.massive-background::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 40%), 
+              radial-gradient(circle at 70% 80%, rgba(192, 132, 252, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 20% 30%, rgba(147, 51, 234, 0.15) 0%, transparent 45%),
+              radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+  animation: massiveRotate 12s linear infinite;
+}
+
+.massive-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M 8 0 L 0 0 0 8" fill="none" stroke="%23a855f7" stroke-width="0.5" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  animation: massiveMove 10s linear infinite;
+}
+
+@keyframes massiveGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 25%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  75% {
+    background-position: 25% 0%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes massiveRotate {
+  0% {
+    transform: rotate(0deg) scale(1) translate(0, 0);
+  }
+  25% {
+    transform: rotate(90deg) scale(1.1) translate(20px, -20px);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.9) translate(-20px, 20px);
+  }
+  75% {
+    transform: rotate(270deg) scale(1.2) translate(20px, 20px);
+  }
+  100% {
+    transform: rotate(360deg) scale(1) translate(0, 0);
+  }
+}
+
+@keyframes massiveMove {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(30px) translateY(-30px) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-30px) translateY(30px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(30px) translateY(30px) rotate(270deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(360deg);
+  }
+}
+
+/* Floating elements for extra animation - Faster */
+.floating-element {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.4), rgba(147, 51, 234, 0.15));
+  animation: float 8s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-80px) translateX(40px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-40px) translateX(-25px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-60px) translateX(60px) rotate(270deg);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 40px rgba(147, 51, 234, 0.6), 0 0 60px rgba(168, 85, 247, 0.4);
+  }
+}
+
+/* Attractive magnetic cursor effects */
+@keyframes magneticPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(168, 85, 247, 0);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes cursorTrail {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* Interactive element enhancements */
+.cursor-magnetic {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cursor-magnetic::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(45deg, transparent, rgba(168, 85, 247, 0.1), transparent);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cursor-magnetic:hover::before {
+  opacity: 1;
+  animation: magneticPulse 2s infinite;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
